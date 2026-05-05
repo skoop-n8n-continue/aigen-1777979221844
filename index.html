@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robotic System HUD</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- CRT Overlay effects -->
+    <div class="crt-overlay"></div>
+    <div class="scanline"></div>
+
+    <div class="hud-container">
+        <!-- Top Navigation / Status -->
+        <header class="hud-header">
+            <div class="system-status">
+                <span class="label">SYS.CORE:</span>
+                <span class="status-indicator online">ONLINE</span>
+            </div>
+            <div class="header-center">
+                <div class="hex-pattern"></div>
+                <h2>ROBOTIC CONTROL INTERFACE V-9.2</h2>
+            </div>
+            <div class="clock-display" id="clock">00:00:00:00</div>
+        </header>
+
+        <!-- Main Display Area -->
+        <main class="hud-main">
+            <!-- Left Panel: Logs -->
+            <aside class="panel left-panel">
+                <div class="panel-header">
+                    <h3>SYSTEM_LOGS</h3>
+                    <div class="blinking-dot"></div>
+                </div>
+                <div class="terminal" id="terminal">
+                    <!-- Logs injected via JS -->
+                </div>
+            </aside>
+
+            <!-- Center Panel: Robot Core Visual -->
+            <section class="center-stage">
+                <div class="target-crosshair">
+                    <div class="corner top-left"></div>
+                    <div class="corner top-right"></div>
+                    <div class="corner bottom-left"></div>
+                    <div class="corner bottom-right"></div>
+
+                    <div class="robot-core">
+                        <div class="ring outer-ring"></div>
+                        <div class="ring middle-ring"></div>
+                        <div class="ring inner-ring"></div>
+                        <div class="core-eye" id="core-eye"></div>
+                    </div>
+                </div>
+
+                <div class="core-data">
+                    <div class="data-row">
+                        <span>LAT:</span>
+                        <span id="lat-val" class="cyan-text">34.0522 N</span>
+                    </div>
+                    <div class="data-row">
+                        <span>LNG:</span>
+                        <span id="lng-val" class="cyan-text">118.2437 W</span>
+                    </div>
+                    <div class="data-row">
+                        <span>TARGET:</span>
+                        <span id="target-val" class="red-text">ACQUIRING</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Diagnostics -->
+            <aside class="panel right-panel">
+                <div class="panel-header">
+                    <h3>DIAGNOSTICS</h3>
+                </div>
+
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-label">CPU_LOAD <span id="cpu-text">45%</span></div>
+                        <div class="bar-container"><div class="bar-fill" id="cpu-bar"></div></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">MEMORY <span id="mem-text">62%</span></div>
+                        <div class="bar-container"><div class="bar-fill" id="mem-bar"></div></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">NETWORK <span id="net-text">88%</span></div>
+                        <div class="bar-container"><div class="bar-fill" id="net-bar"></div></div>
+                    </div>
+                </div>
+
+                <div class="radar-container">
+                    <div class="radar">
+                        <div class="radar-sweep"></div>
+                        <div class="radar-blip" id="blip-1"></div>
+                        <div class="radar-blip" id="blip-2"></div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Footer -->
+        <footer class="hud-footer">
+            <div class="warning-bar">
+                <div class="stripes"></div>
+                <span>RESTRICTED ACCESS // AUTONOMOUS MODE ENGAGED</span>
+                <div class="stripes"></div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
